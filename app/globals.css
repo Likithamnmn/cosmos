@@ -1,0 +1,265 @@
+@import "tw-animate-css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* --------------------------------------------------------------------
+     COLOR
+     RGB triplets (no commas) so Tailwind can apply opacity modifiers,
+     e.g. bg-brand/40, text-text-dark/70.
+     -------------------------------------------------------------------- */
+  --c-bg-main: 245 245 245; /* page background + alternating sections */
+  --c-bg-accent: 255 255 255; /* card / navbar surfaces */
+  --c-bg-dark: 18 18 18; /* CTA banner + footer backgrounds */
+
+  --c-text-dark: 18 18 18; /* primary copy on light backgrounds */
+  --c-text-medium: 107 107 107; /* secondary copy — subheadings, captions, meta */
+  --c-text-light: 255 255 255; /* copy on dark backgrounds */
+
+  --c-line-light: 224 224 224; /* borders / dividers on light backgrounds */
+  --c-line-medium: 200 200 200;
+  --c-line-dark: 255 255 255; /* hairlines on dark backgrounds — use with /10–/20 opacity */
+
+  --c-brand: 184 235 134; /* lime — buttons, highlighted text, tags, hover borders, step numbers */
+  --c-brand-hover: 162 217 110; /* primary button hover state */
+  --c-brand-invert: 184 235 134; /* lime already reads on #121212, so no separate invert tone */
+
+  --c-error: 178 58 46;
+
+  /* --------------------------------------------------------------------
+     TYPEFACES
+     Loaded via next/font in app/layout.js and exposed as CSS variables
+     (--font-display / --font-body) so this file stays the single place
+     that names them.
+     -------------------------------------------------------------------- */
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* --------------------------------------------------------------------
+     TYPE SCALE
+     Hero + Section headlines stay fluid (clamp) so they scale smoothly
+     between mobile and the 72px / 48px desktop targets. Everything else
+     matches the spec's fixed sizes directly — those weren't given as a
+     responsive range, so no clamp needed.
+     -------------------------------------------------------------------- */
+  --t-h1: clamp(2.5rem, 1.65rem + 3.6vw, 4.5rem); /* Hero Headline — 72px desktop */
+  --t-h2: clamp(2rem, 1.5rem + 2.2vw, 3rem); /* Section Headline — 48px desktop */
+  --t-h3: 2rem; /* Card / sub-section title — top of 20–32px range */
+  --t-h4: 1.25rem; /* Card / sub-section title — bottom of 20–32px range */
+  --t-intro: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --t-body: 1rem; /* Body — 16px */
+  --t-input: 1rem;
+  --t-footnote: 0.875rem;
+  --t-brow: 0.75rem; /* Labels / Tags — 12px */
+  --t-brow-sm: 0.6875rem;
+  --t-utility: 0.75rem;
+
+  /* --------------------------------------------------------------------
+     FLUID SPACING SCALE
+     Same clamp approach for section rhythm and gaps. Named by t-shirt
+     size rather than pixel value, so usage stays meaningful.
+     -------------------------------------------------------------------- */
+  --space-2xs: clamp(0.25rem, 0.15rem + 0.5vw, 0.9375rem);
+  --space-xs: clamp(0.5625rem, 0.44rem + 0.6vw, 1.375rem);
+  --space-s: clamp(0.8125rem, 0.66rem + 0.7vw, 1.8125rem);
+  --space-m: clamp(1.0625rem, 0.82rem + 1.2vw, 2.75rem);
+  --space-l: clamp(1.625rem, 1.33rem + 1.4vw, 3.625rem);
+  --space-xl: clamp(2.125rem, 1.65rem + 2.4vw, 5.4375rem);
+  --space-2xl: clamp(3.1875rem, 2.6rem + 2.9vw, 7.25rem);
+  --space-3xl: clamp(4.25rem, 3.3rem + 4.7vw, 10.875rem);
+
+  /* page-padding: the horizontal gutter used to inset full-bleed sections */
+  --space-pp: clamp(1.1875rem, -0.2rem + 5.2vw, 6.5rem);
+
+  --space-header-height: clamp(4.0625rem, 3.67rem + 1.6vw, 6.25rem);
+  --space-logo-width: clamp(8rem, 7.2rem + 3.2vw, 11.5rem);
+  --space-btn-height: clamp(2.8125rem, 2.75rem + 0.23vw, 3.125rem);
+
+  /* --------------------------------------------------------------------
+     MOTION
+     -------------------------------------------------------------------- */
+  --ease-signature: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --duration-base: 0.4s;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--c-bg-main));
+  color: rgb(var(--c-text-dark));
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: rgb(var(--c-text-dark));
+}
+
+h1 {
+  font-size: var(--t-h1);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--t-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: var(--t-h4);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid rgb(var(--c-brand));
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--t-brow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.08em;
+  transition: text-decoration-color var(--duration-base) var(--ease-signature);
+}
+.link-underline:hover,
+.link-underline:focus {
+  text-decoration-color: currentColor;
+}
+
+/* Badge — lime at 13% opacity background, dark text, per spec */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgb(var(--c-brand) / 0.13);
+  color: rgb(var(--c-bg-dark));
+  font-family: var(--font-body);
+  font-size: var(--t-brow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* Card hover — lime border-in on hover, per spec */
+.card-hover {
+  background: rgb(var(--c-bg-accent));
+  border: 1px solid rgb(var(--c-line-light));
+  transition: border-color var(--duration-base) var(--ease-signature),
+    box-shadow var(--duration-base) var(--ease-signature);
+}
+.card-hover:hover {
+  border-color: rgb(var(--c-brand));
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.15);
+}
+
+.prose-body h1,
+.prose-body h2 {
+  font-size: var(--t-h4);
+  color: rgb(var(--c-text-dark));
+  margin-bottom: var(--space-s);
+  margin-top: var(--space-s);
+}
+.prose-body h3,
+.prose-body h4 {
+  font-family: var(--font-body);
+  font-size: var(--t-brow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: var(--space-s);
+  margin-bottom: var(--space-2xs);
+}
+.prose-body p,
+.prose-body ul,
+.prose-body ol {
+  margin-bottom: var(--space-s);
+}
+.prose-body a {
+  color: rgb(var(--c-brand));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-reveal {
+  --progress: 0;
+  --hero-h-reveal: calc(var(--space-2xl) * var(--progress));
+  --hero-v-reveal: calc(9vh * var(--progress));
+  --hero-scale: calc(1 - var(--progress) * 0.18);
+  --hero-radius: calc(var(--space-l) * var(--progress));
+
+  clip-path: inset(
+    var(--hero-v-reveal) var(--hero-h-reveal) var(--hero-v-reveal)
+      var(--hero-h-reveal) round var(--hero-radius)
+  );
+  transform: scale(var(--hero-scale));
+  transition: clip-path 0.1s linear, transform 0.1s linear;
+  will-change: clip-path, transform;
+}
+
+.hero-reveal .hero-copy {
+  opacity: clamp(0, calc(1 - var(--progress) * 3), 1);
+  transform: translateY(calc(var(--progress) * -1.5rem));
+  transition: opacity 0.1s linear, transform 0.1s linear;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-reveal .hero-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
